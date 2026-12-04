@@ -1,17 +1,99 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Plan a realistic Athens trip budget near the Metro with transparent editable sample costs."><title>Athens Budget Guide | Plan your trip</title><style>
-:root{color-scheme:light;--ink:#172b3a;--muted:#60717d;--blue:#135d75;--pale:#eaf3f3;--line:#d8e2e5;--gold:#e1a93b}*{box-sizing:border-box}body{margin:0;background:#f6f8f7;color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}header{background:#123b4a;color:white;padding:26px max(20px,calc((100vw - 1100px)/2))}.brand{font-weight:750;letter-spacing:.03em}main{max-width:1100px;margin:32px auto;padding:0 20px}.hero,.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:26px;margin-bottom:20px;box-shadow:0 8px 26px #173a4a0a}.eyebrow{color:var(--blue);font-size:.78rem;text-transform:uppercase;letter-spacing:.12em;font-weight:750}h1{font-size:clamp(2rem,4vw,3.2rem);line-height:1.08;margin:.35rem 0 1rem}h2{font-size:1.4rem;margin:0 0 14px}.lead{max-width:760px;color:var(--muted);font-size:1.08rem}.notice{padding:12px 15px;border-left:4px solid var(--gold);background:#fff8e9;color:#57441d;border-radius:8px;font-size:.92rem}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}label{display:grid;gap:6px;font-weight:650;font-size:.92rem}input,select{width:100%;padding:12px;border:1px solid #aebfc6;border-radius:9px;font:inherit;color:var(--ink);background:white}button,.action{display:inline-block;background:var(--blue);color:white;border:0;border-radius:9px;padding:12px 18px;font:inherit;font-weight:700;text-decoration:none;cursor:pointer;margin-top:16px}.action{margin:4px 8px 4px 0}.action.secondary{background:#e8f1f3;color:var(--blue)}.answer{font-size:1.13rem;background:#edf6f5;border:1px solid #cde2df;border-radius:12px;padding:18px;margin:16px 0}.answer strong{color:#084f50}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;margin:10px 0}th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line)}th{background:#f1f5f5}td:last-child,th:last-child{text-align:right}.small{color:var(--muted);font-size:.9rem}.links{display:flex;flex-wrap:wrap;gap:8px}footer{max-width:1100px;margin:10px auto 38px;padding:0 20px;color:var(--muted);font-size:.88rem}article{padding:12px;border:1px solid var(--line);border-radius:12px}.tag{display:inline-block;background:var(--pale);border-radius:99px;padding:3px 9px;color:#245561;font-size:.82rem}@media(max-width:600px){.hero,.panel{padding:19px}main{margin-top:18px}}
-</style></head><body><header><div class="brand">ATHENS · BUDGET GUIDE</div></header><main>
-<section class="hero"><div class="eyebrow">A practical trip planner</div><h1>Make your Athens budget go further.</h1><p class="lead">Choose your stay, trip length and daily budget for a quick, honest estimate. Every cost below is an editable planning example, not a live quote.</p><div id="priceNotice" class="notice">Loading editable sample data…</div></section>
-<section class="panel"><h2>Your trip</h2><div class="grid"><label>Trip length (nights)<input id="days" type="number" min="1" max="30" value="3"></label><label>Daily budget per person (USD)<input id="budget" type="number" min="20" step="5" value="120"></label><label>Where to stay<select id="neighborhood"></select></label><label>Airport arrival<select id="arrival"><option value="metro">Metro</option><option value="taxi">Taxi / private transfer</option></select></label><label>Round-trip flight budget (USD, optional)<input id="flight" type="number" min="0" step="10" value="0"></label></div><button id="calculate">Build my quick answer</button><p class="small">The flight field is your own estimate. Lodging and daily costs use the sample figures shown in data.json.</p></section>
-<section class="panel" aria-live="polite"><div class="eyebrow">Your three answers in one sentence</div><p id="answer" class="answer">Choose your trip details to see a planning estimate.</p><h2>Estimated daily budget breakdown</h2><div class="table-wrap"><table><thead><tr><th>Item</th><th>Sample estimate</th></tr></thead><tbody id="breakdown"></tbody></table></div><p id="itinerary" class="small"></p><div id="actions" class="links"></div></section>
-<section class="panel"><h2>Metro-connected places to stay</h2><div id="areas" class="grid"></div><h2 style="margin-top:24px">Useful Metro stations</h2><div id="stations" class="links"></div></section></main>
-<footer>Planning tool only. Prices, exchange rate and neighborhood estimates are editable sample assumptions and are not verified or guaranteed. Confirm current fares, accommodation, opening hours and entry rules with official providers before you travel. Provider links below are generic destinations, not affiliate tracking links. <a href="data.json">View the sample data</a>.</footer>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Build a realistic Athens trip budget. Compare Metro-connected neighborhoods, airport transport and daily costs for your group.">
+<title>Athens Budget Guide | Realistic trip planner</title>
+<style>
+:root{color-scheme:light;--ink:#172b3a;--muted:#60717d;--blue:#135d75;--pale:#eaf3f3;--line:#d8e2e5;--gold:#e1a93b}
+*{box-sizing:border-box}body{margin:0;background:#f6f8f7;color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:#123b4a;color:white;padding:26px max(20px,calc((100vw - 1100px)/2))}.brand{font-weight:750;letter-spacing:.03em}
+main{max-width:1100px;margin:32px auto;padding:0 20px}.hero,.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:26px;margin-bottom:20px;box-shadow:0 8px 26px #173a4a0a}
+.eyebrow{color:var(--blue);font-size:.78rem;text-transform:uppercase;letter-spacing:.12em;font-weight:750}h1{font-size:clamp(2rem,4vw,3.2rem);line-height:1.08;margin:.35rem 0 1rem}h2{font-size:1.4rem;margin:0 0 14px}
+.lead{max-width:760px;color:var(--muted);font-size:1.08rem}.notice{padding:12px 15px;border-left:4px solid var(--gold);background:#fff8e9;color:#57441d;border-radius:8px;font-size:.92rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}label{display:grid;gap:6px;font-weight:650;font-size:.92rem}
+input,select{width:100%;padding:12px;border:1px solid #aebfc6;border-radius:9px;font:inherit;color:var(--ink);background:white}
+button,.action{display:inline-block;background:var(--blue);color:white;border:0;border-radius:9px;padding:12px 18px;font:inherit;font-weight:700;text-decoration:none;cursor:pointer;margin-top:16px}
+.action{margin:4px 8px 4px 0}.action.secondary{background:#e8f1f3;color:var(--blue)}
+.answer{font-size:1.13rem;background:#edf6f5;border:1px solid #cde2df;border-radius:12px;padding:18px;margin:16px 0}
+.answer strong{color:#084f50}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;margin:10px 0}th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line)}th{background:#f1f5f5}td:last-child,th:last-child{text-align:right}
+.small{color:var(--muted);font-size:.9rem}.links{display:flex;flex-wrap:wrap;gap:8px}footer{max-width:1100px;margin:10px auto 38px;padding:0 20px;color:var(--muted);font-size:.88rem}
+article{padding:12px;border:1px solid var(--line);border-radius:12px}.tag{display:inline-block;background:var(--pale);border-radius:99px;padding:3px 9px;color:#245561;font-size:.82rem}
+@media(max-width:600px){.hero,.panel{padding:19px}main{margin-top:18px}}
+</style></head>
+<body><header><div class="brand">ATHENS · BUDGET GUIDE</div></header>
+<main>
+<section class="hero"><div class="eyebrow">A practical trip planner</div><h1>Know what Athens will really cost.</h1>
+<p class="lead">Choose your group size, rooms, stay and daily budget. The calculator separates shared accommodation from per-person spending and includes a return airport journey.</p>
+<div id="priceNotice" class="notice">Loading current fare data…</div></section>
+<section class="panel"><h2>Your trip details</h2><div class="grid">
+<label>Number of travelers<input id="travelers" type="number" min="1" max="12" value="2"></label>
+<label>Number of rooms<input id="rooms" type="number" min="1" max="6" value="1"></label>
+<label>Trip length (nights)<input id="nights" type="number" min="1" max="30" value="3"></label>
+<label>Daily budget per person (USD)<input id="budget" type="number" min="20" step="5" value="120"></label>
+<label>Where to stay<select id="neighborhood"></select></label>
+<label>Airport transport (return trip)<select id="airport"><option value="metro">Metro · €16 return</option><option value="bus">Airport express bus · €5.50 each way</option></select></label>
+<label>City transport plan<select id="transit"><option value="daily">24-hour ticket · €4.10/day</option><option value="singles">Two 90-minute tickets · €2.40/day</option><option value="five">5-day ticket · €8.20, then daily tickets</option></select></label>
+<label>Round-trip flight budget per person (USD, optional)<input id="flight" type="number" min="0" step="10" value="0"></label>
+</div><button id="calculate">Calculate my Athens budget</button>
+<p class="small">Accommodation is priced per room per night and shared across travelers. Meals, local transport, sightseeing, airport fares and flights are calculated per person. Trip days = nights + 1.</p></section>
+<section class="panel" aria-live="polite"><div class="eyebrow">Your three answers in one sentence</div>
+<p id="answer" class="answer">Enter your trip details to see a planning estimate.</p><h2>Estimated trip costs</h2>
+<div class="table-wrap"><table><thead><tr><th>Item</th><th>Estimated cost</th></tr></thead><tbody id="breakdown"></tbody></table></div>
+<p id="itinerary" class="small"></p><div id="actions" class="links"></div></section>
+<section class="panel"><h2>Metro-connected places to stay</h2><div id="areas" class="grid"></div>
+<h2 style="margin-top:24px">Useful Metro stations</h2><div id="stations" class="links"></div></section></main>
+<footer>OASA transport fares are sourced from the official fare table. Hotel, meal and sightseeing amounts and the USD exchange rate are editable sample assumptions, not live prices or quotes. Confirm current fares, accommodation, opening hours and entry rules before booking. Provider links are generic destinations, not affiliate tracking links. <a href="data.json">View data</a> · <a href="https://www.oasa.gr/en/tickets/prices-of-products/" target="_blank" rel="noopener">Official OASA fares</a>.</footer>
 <script>
-var $=function(id){return document.getElementById(id)},DATA;function money(eur){return "€"+eur.toFixed(2)+" / $"+(eur*DATA.prices.usdPerEurSample).toFixed(2)}
-function render(){var days=Math.max(1,Math.min(30,Number($("days").value)||1)),budget=Math.max(0,Number($("budget").value)||0),area=DATA.neighborhoods.find(function(n){return n.id===$("neighborhood").value})||DATA.neighborhoods[0],p=DATA.prices,stay=area.hotelNightEUR,arrival=$("arrival").value==="metro"?p.airportMetroSingleEUR:p.airportTaxiSampleEUR,transit=p.localTransportDaySampleEUR,food=p.mealDaySampleEUR,activity=p.attractionDaySampleEUR,flight=Number($("flight").value)||0,dayCost=stay+transit+food+activity,balance=budget/p.usdPerEurSample-dayCost,plan=balance>=0?"about €"+Math.floor(balance)+" remains each day for extras":"about €"+Math.abs(Math.ceil(balance))+" over budget each day",realistic=balance>=0?"a self-guided historic-center walk and one paid sight on most days":"a self-guided historic-center walk, with paid sights chosen selectively";
-$("answer").innerHTML="For a Metro-connected stay in <strong>"+area.name+"</strong> near <strong>"+area.metro+"</strong> (sample "+money(stay)+"/night), budget "+$("arrival").selectedOptions[0].text.toLowerCase()+" at <strong>"+money(arrival)+"</strong> from the airport"+(flight?" plus your <strong>$"+flight.toFixed(0)+"</strong> round-trip flight estimate":"")+"; at <strong>$"+budget.toFixed(0)+"/day</strong>, you can realistically fit "+realistic+" ("+plan+").";
-var rows=[["Stay · "+area.name+" (per night)",money(stay)],["Local Metro / transit (per day)",money(transit)],["Meals (per day)",money(food)],["Sightseeing allowance (per day)",money(activity)],["Daily sample total",money(dayCost)],["Trip estimate · "+days+" nights incl. stay, daily costs & airport transfer",money(stay*days+dayCost*days+arrival)],["Flight estimate (your input)","$"+flight.toFixed(2)]];$("breakdown").innerHTML=rows.map(function(r){return "<tr><td>"+r[0]+"</td><td>"+r[1]+"</td></tr>"}).join("");$("itinerary").textContent="Sample trip total ≈ $"+((stay*days+dayCost*days+arrival)*p.usdPerEurSample+flight).toFixed(0)+" including your flight estimate. This is a planning illustration, not a quote. "+area.summary;
-var L=DATA.affiliateLinks;$("actions").innerHTML='<a class="action" href="'+L.booking+'" target="_blank" rel="noopener">Compare stays · Booking</a><a class="action secondary" href="'+L.getYourGuide+'" target="_blank" rel="noopener">Explore tours · GetYourGuide</a><a class="action secondary" href="'+L.welcomePickups+'" target="_blank" rel="noopener">Check transfers · Welcome Pickups</a><a class="action secondary" href="'+L.ferryhopper+'" target="_blank" rel="noopener">Plan ferries · Ferryhopper</a><a class="action secondary" href="'+L.airalo+'" target="_blank" rel="noopener">See eSIMs · Airalo</a>';}
-async function init(){try{var r=await fetch("data.json");if(!r.ok)throw Error("Could not load data.json");DATA=await r.json();$("priceNotice").textContent=DATA.meta.currencyNote+" Sample exchange rate: €1 = $"+DATA.prices.usdPerEurSample.toFixed(2)+"; edit data.json to change assumptions.";$("neighborhood").innerHTML=DATA.neighborhoods.map(function(n){return '<option value="'+n.id+'">'+n.name+' · sample €'+n.hotelNightEUR+'/night</option>'}).join("");$("areas").innerHTML=DATA.neighborhoods.map(function(n){return '<article><h3>'+n.name+' <span class="tag">'+n.metro+'</span></h3><p class="small">Sample stay: '+money(n.hotelNightEUR)+' per night. '+n.summary+'</p></article>'}).join("");$("stations").innerHTML=DATA.stations.map(function(s){return '<span class="tag">'+s.name+' · '+s.lines.join(' / ')+'</span>'}).join(" ");$("calculate").addEventListener("click",render);["days","budget","neighborhood","arrival","flight"].forEach(function(id){$(id).addEventListener("change",render)});render()}catch(e){$("priceNotice").textContent=e.message+" Open through GitHub Pages or a local web server."}}init();
+var $=function(id){return document.getElementById(id)},DATA;
+function euro(v){return "€"+v.toFixed(2)}
+function usd(v){return "$"+v.toFixed(2)}
+function calculate(){
+var travelers=Math.max(1,Math.min(12,Number($("travelers").value)||1));
+var rooms=Math.max(1,Math.min(6,Number($("rooms").value)||1));
+var nights=Math.max(1,Math.min(30,Number($("nights").value)||1));
+var days=nights+1, budget=Math.max(0,Number($("budget").value)||0), flight=Math.max(0,Number($("flight").value)||0);
+var area=DATA.neighborhoods.find(function(n){return n.id===$("neighborhood").value})||DATA.neighborhoods[0],p=DATA.prices,rate=p.usdPerEurSample;
+var roomTotal=area.hotelNightEUR*rooms*nights;
+var mealTotal=p.mealDaySampleEUR*travelers*days;
+var sightTotal=p.attractionDaySampleEUR*travelers*days;
+var transitDaily=$("transit").value==="singles"?2*p.localSingle90MinEUR:($("transit").value==="five"?(p.localFiveDayTicketEUR+Math.max(0,days-5)*p.localDailyTicketEUR)/days:p.localDailyTicketEUR);
+var transitTotal=transitDaily*travelers*days;
+var airportEach=$("airport").value==="metro"?p.airportMetroReturnEUR:2*p.airportExpressSingleEUR;
+var airportTotal=airportEach*travelers;
+var flightTotal=flight*travelers;
+var total=roomTotal+mealTotal+sightTotal+transitTotal+airportTotal+flightTotal;
+var perPersonDay=(total-flightTotal)/travelers/days;
+var budgetEUR=budget/rate, remaining=budgetEUR-perPersonDay;
+var plan=remaining>=0?"within budget, with about "+euro(remaining)+" per person per day left for extras":"about "+euro(Math.abs(remaining))+" per person per day over budget";
+var activity=remaining>=35?"a self-guided historic-center walk and room for a paid sight":(remaining>=0?"a self-guided historic-center walk, choosing paid sights selectively":"free outdoor sights and careful choices about paid attractions");
+$("answer").innerHTML="Stay near <strong>"+area.metro+"</strong> in <strong>"+area.name+"</strong> (sample "+euro(area.hotelNightEUR)+" per room/night); allow <strong>"+euro(airportEach)+" per person return</strong> for airport transport; at <strong>"+usd(budget)+"/person/day</strong>, "+plan+" — enough for "+activity+".";
+var rows=[
+["Accommodation · "+rooms+" room(s) × "+nights+" nights",euro(roomTotal)+" / "+usd(roomTotal*rate)],
+["Meals · "+travelers+" people × "+days+" days",euro(mealTotal)+" / "+usd(mealTotal*rate)],
+["Local transport · "+travelers+" people × "+days+" days",euro(transitTotal)+" / "+usd(transitTotal*rate)],
+["Sightseeing allowance · "+travelers+" people × "+days+" days",euro(sightTotal)+" / "+usd(sightTotal*rate)],
+["Airport return transport · "+travelers+" people",euro(airportTotal)+" / "+usd(airportTotal*rate)],
+["Flights · user estimate",usd(flightTotal)],
+["Estimated total for the group",euro(total)+" / "+usd(total*rate)],
+["Estimated daily cost per person, excluding flights",euro(perPersonDay)+" / "+usd(perPersonDay*rate)]
+];
+$("breakdown").innerHTML=rows.map(function(r){return "<tr><td>"+r[0]+"</td><td>"+r[1]+"</td></tr>"}).join("");
+$("itinerary").textContent="The estimate assumes "+travelers+" traveler(s), "+rooms+" room(s), "+nights+" nights and "+days+" trip days. Accommodation is divided across the group; flights are shown separately in the group total. "+area.summary;
+var L=DATA.affiliateLinks;
+$("actions").innerHTML='<a class="action" href="'+L.booking+'" target="_blank" rel="noopener">Compare stays · Booking</a><a class="action secondary" href="'+L.getYourGuide+'" target="_blank" rel="noopener">Explore tours · GetYourGuide</a><a class="action secondary" href="'+L.welcomePickups+'" target="_blank" rel="noopener">Check transfers · Welcome Pickups</a><a class="action secondary" href="'+L.ferryhopper+'" target="_blank" rel="noopener">Plan ferries · Ferryhopper</a><a class="action secondary" href="'+L.airalo+'" target="_blank" rel="noopener">See eSIMs · Airalo</a>';
+}
+async function init(){
+try{
+var response=await fetch("data.json");if(!response.ok)throw Error("Could not load data.json");DATA=await response.json();
+$("priceNotice").textContent=DATA.meta.currencyNote+" Official airport Metro return fare: €"+DATA.prices.airportMetroReturnEUR.toFixed(2)+". Official local 24-hour ticket: €"+DATA.prices.localDailyTicketEUR.toFixed(2)+".";
+$("neighborhood").innerHTML=DATA.neighborhoods.map(function(n){return '<option value="'+n.id+'">'+n.name+' · sample €'+n.hotelNightEUR+'/room/night</option>'}).join("");
+$("areas").innerHTML=DATA.neighborhoods.map(function(n){return '<article><h3>'+n.name+' <span class="tag">'+n.metro+'</span></h3><p class="small">Sample stay: €'+n.hotelNightEUR+' per room/night. '+n.summary+'</p></article>'}).join("");
+$("stations").innerHTML=DATA.stations.map(function(s){return '<span class="tag">'+s.name+' · '+s.lines.join(' / ')+'</span>'}).join(" ");
+$("calculate").addEventListener("click",calculate);
+["travelers","rooms","nights","budget","neighborhood","airport","transit","flight"].forEach(function(id){$(id).addEventListener("change",calculate)});
+calculate();
+}catch(e){$("priceNotice").textContent=e.message+" Open through GitHub Pages or a local web server."}
+}
+init();
 </script></body></html>
