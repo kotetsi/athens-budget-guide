@@ -1,4 +1,4 @@
-name: Generate Athens SEO pages
+name: Generate and deploy Athens Budget Guide
 
 on:
   push:
@@ -6,26 +6,40 @@ on:
     paths:
       - "data.json"
       - "generate_pages.py"
+      - "index.html"
       - ".github/workflows/seo-pages.yml"
+      - "robots.txt"
   schedule:
     - cron: "15 7 * * 2"
   workflow_dispatch:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
 
 jobs:
-  generate:
+  build-and-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.x"
-      - name: Generate static pages
+
+      - name: Generate static SEO pages
         run: python generate_pages.py
+
       - name: Commit generated pages and sitemap
         run: |
           git config user.name "github-actions[bot]"
@@ -37,3 +51,22 @@ jobs:
             git commit -m "Update generated Athens SEO pages [skip ci]"
             git push
           fi
+
+      - name: Prepare GitHub Pages artifact
+        run: |
+          mkdir -p _site
+          cp index.html data.json sitemap.xml robots.txt _site/
+          cp -R seo _site/seo
+          touch _site/.nojekyll
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
