@@ -4,6 +4,7 @@ from __future__ import annotations
 import html
 import json
 import re
+import shutil
 from pathlib import Path
 
 ROOT = Path(__file__).parent
@@ -20,6 +21,10 @@ def esc(value: object) -> str:
 
 
 def main() -> None:
+    if SITE.exists():
+        shutil.rmtree(SITE)
+    SITE.mkdir(parents=True, exist_ok=True)
+
     data = json.loads((ROOT / "data.json").read_text(encoding="utf-8"))
     prices = data["prices"]
     rate = prices["usdPerEurSample"]
