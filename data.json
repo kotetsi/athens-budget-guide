@@ -1,0 +1,101 @@
+{
+  "meta": {
+    "currencyNote": "Prices below are editable sample estimates for planning only. They are not verified current quotes. Check official providers before booking.",
+    "lastReviewed": null
+  },
+  "prices": {
+    "airportMetroSingleEUR": 9,
+    "metroSingleEUR": 1.2,
+    "airportTaxiSampleEUR": 40,
+    "hotelNightSampleEUR": 110,
+    "mealDaySampleEUR": 35,
+    "attractionDaySampleEUR": 25,
+    "localTransportDaySampleEUR": 5,
+    "usdPerEurSample": 1.08
+  },
+  "neighborhoods": [
+    {
+      "id": "koukaki",
+      "name": "Koukaki",
+      "metro": "Akropoli / Syngrou-Fix",
+      "hotelNightEUR": 105,
+      "summary": "Walkable south of the Acropolis; convenient for museums and central sights."
+    },
+    {
+      "id": "monastiraki",
+      "name": "Monastiraki",
+      "metro": "Monastiraki",
+      "hotelNightEUR": 135,
+      "summary": "Very central with metro connections and lively streets."
+    },
+    {
+      "id": "syntagma",
+      "name": "Syntagma",
+      "metro": "Syntagma",
+      "hotelNightEUR": 155,
+      "summary": "Central interchange with easy airport and city connections."
+    },
+    {
+      "id": "kerameikos",
+      "name": "Kerameikos",
+      "metro": "Kerameikos",
+      "hotelNightEUR": 95,
+      "summary": "Often a lower sample lodging estimate with metro access west of the center."
+    }
+  ],
+  "stations": [
+    {
+      "name": "Syntagma",
+      "lines": [
+        "Line 2",
+        "Line 3"
+      ]
+    },
+    {
+      "name": "Monastiraki",
+      "lines": [
+        "Line 1",
+        "Line 3"
+      ]
+    },
+    {
+      "name": "Akropoli",
+      "lines": [
+        "Line 2"
+      ]
+    },
+    {
+      "name": "Syngrou-Fix",
+      "lines": [
+        "Line 2"
+      ]
+    },
+    {
+      "name": "Kerameikos",
+      "lines": [
+        "Line 3"
+      ]
+    },
+    {
+      "name": "Omonia",
+      "lines": [
+        "Line 1",
+        "Line 2"
+      ]
+    },
+    {
+      "name": "Airport",
+      "lines": [
+        "Line 3"
+      ]
+    }
+  ],
+  "affiliateLinks": {
+    "booking": "https://www.booking.com/",
+    "getYourGuide": "https://www.getyourguide.com/athens-l91/",
+    "welcomePickups": "https://www.welcomepickups.com/athens/",
+    "ferryhopper": "https://www.ferryhopper.com/",
+    "airalo": "https://www.airalo.com/"
+  },
+  "linkNote": "These are generic provider destinations, not affiliate tracking links. Replace with approved affiliate URLs only after joining each program."
+}
